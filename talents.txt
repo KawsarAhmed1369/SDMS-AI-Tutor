@@ -1,0 +1,8 @@
+TL001|2026-12-213|Sports|Inter-Class Cricket Best Bowler|School|2026-11-21|T001
+TL002|2026-12-213|Science|District Science Fair 2nd Prize|District|2026-11-26|T001
+TL003|2026-12-014|Arts|Watercolor Painting Winner|School|2026-11-29|T001
+TL004|2026-12-014|Music|Annual Classical Song|School|2026-12-01|T001
+TL005|2026-12-215|Debate|National Parliamentary Debate|National|2026-12-03|T001
+TL006|2026-12-215|Science|Physics Olympiad Finalist|District|2026-12-05|T001
+TL007|2026-12-213|Debate|Class Debate Best Speaker|School|2026-12-07|T001
+TL008|2026-12-215|Other|Chess Championship Runner-Up|School|2026-12-09|T001

@@ -1,0 +1,6 @@
+A001|Cricket Club|Sports|T001|Sunday|20
+A002|Football Club|Sports|T001|Tuesday|20
+A003|Art Club|Arts|T001|Monday|15
+A004|Music Club|Music|T001|Wednesday|15
+A005|Debate Club|Debate|T001|Thursday|15
+A006|Science Club|Science|T001|Saturday|15

@@ -1,0 +1,5 @@
+E001|T001|T|Organizer
+E001|2026-12-213|S|Performer
+E002|T001|T|Judge
+E002|2026-12-215|S|Host
+E003|2026-12-213|S|Performer

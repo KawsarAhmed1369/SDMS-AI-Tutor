@@ -1,0 +1,158 @@
+2026-11-08 22:57|admin|Password changed on first login
+2026-11-08 22:57|admin|Login successful
+2026-11-08 22:59|admin|Added student 2026-12-023
+2026-11-08 23:01|admin|Logout
+2026-11-08 23:15|admin|Failed login attempt
+2026-11-08 23:17|admin|Login successful
+2026-11-08 23:18|admin|Changed password
+2026-11-08 23:19|admin|Logout
+2026-11-08 23:19|admin|Failed login attempt
+2026-11-08 23:19|admin|Login successful
+2026-11-09 00:56|admin|Deleted linked parent P001
+2026-11-09 00:56|admin|Deleted student 2026-08-001
+2026-11-09 00:57|admin|Deleted linked parent P002
+2026-11-09 00:57|admin|Deleted student 2026-08-002
+2026-11-09 00:58|admin|Deleted linked parent P003
+2026-11-09 00:58|admin|Deleted student 2026-08-003
+2026-11-09 00:58|admin|Deleted student 2026-08-004
+2026-11-09 00:58|admin|Deleted student 2026-08-005
+2026-11-09 00:58|admin|Deleted student 2026-08-006
+2026-11-09 00:59|admin|Deleted student 2026-12-023
+2026-11-09 01:03|admin|Added student 2026-12-213
+2026-11-09 01:04|admin|Added parent P001 for student 2026-12-213
+2026-11-09 01:06|admin|Deleted teacher T001
+2026-11-09 01:06|admin|Deleted teacher T002
+2026-11-09 01:07|admin|Deleted teacher T003
+2026-11-09 01:10|admin|Added teacher T001
+2026-11-09 01:16|admin|Logout
+2026-11-09 01:20|T001|Password changed on first login
+2026-11-09 01:20|T001|Login successful
+2026-11-09 01:21|T001|Logout
+2026-11-09 01:22|T001|Login successful
+2026-11-09 01:23|T001|Changed password
+2026-11-09 01:23|T001|Logout
+2026-11-09 01:25|Abdul Hakim|Failed login attempt
+2026-11-09 01:26|P001|Password changed on first login
+2026-11-09 01:26|P001|Login successful
+2026-11-09 01:26|P001|Logout
+2026-11-09 01:28|2026-12-213|Failed login attempt
+2026-11-09 01:29|admin|Failed login attempt
+2026-11-09 01:31|admin|Login successful
+2026-11-09 01:32|admin|Updated student 2026-12-213
+2026-11-09 01:32|admin|Logout
+2026-11-09 01:33|admin|Login successful
+2026-11-09 01:33|admin|Reset password for 2026-12-213
+2026-11-09 01:33|admin|Reset password for 2026-12-213
+2026-11-09 01:34|admin|Logout
+2026-11-09 01:34|2026-12-213|Password changed on first login
+2026-11-09 01:34|2026-12-213|Login successful
+2026-11-09 01:35|2026-12-213|Logout
+2026-11-09 01:35|P001|Login successful
+2026-11-09 01:36|P001|Logout
+2026-11-11 14:21|admin|Failed login attempt
+2026-11-11 14:22|admin|Login successful
+2026-11-18 01:48|T001|Login successful
+2026-11-18 01:49|T001|Logout
+2026-11-18 01:49|atik|Failed login attempt
+2026-11-18 01:49|atik|Failed login attempt
+2026-11-18 01:50|atik|Failed login attempt
+2026-11-18 01:50|atik|Account locked due to 3 failed login attempts
+2026-11-18 01:51|2026-12-213|Login successful
+2026-11-18 01:52|2026-12-213|Logout
+2026-11-23 22:22|2026-12-213|Login successful
+2026-11-23 22:23|2026-12-213|Logout
+2026-11-25 12:46|2026-12-213|Login successful
+2026-11-25 12:48|2026-12-213|Logout
+2026-11-25 12:48|T001|Login successful
+2026-11-25 12:50|T001|Logout
+2026-11-25 12:51|admin|Login successful
+2026-11-25 12:54|admkin|Failed login attempt
+2026-11-25 12:54|admin|Login successful
+2026-11-25 12:56|admin|Added student 2026-12-014
+2026-11-25 12:58|admin|Updated student 2026-12-014
+2026-11-25 12:59|admin|Added student 2026-12-215
+2026-11-25 13:00|admin|Login successful
+2026-11-25 13:02|admin|Updated student 2026-12-215
+2026-11-25 13:02|admin|Logout
+2026-11-29 13:14|T001|Failed login attempt
+2026-11-29 13:15|T001|Failed login attempt
+2026-11-29 13:15|T001|Login successful
+2026-11-29 13:16|T001|Took attendance for class 12 on 2026-11-29
+2026-11-29 13:18|T001|Logout
+2026-11-29 13:18|admin|Login successful
+2026-11-29 13:19|admin|Posted notice #1
+2026-11-29 13:19|admin|Logout
+2026-11-29 13:20|atik|Failed login attempt
+2026-11-29 13:20|atik|Failed login attempt
+2026-11-29 13:20|2026-12-213|Failed login attempt
+2026-11-29 13:21|2026-12-213|Login successful
+2026-11-29 13:22|2026-12-213|Logout
+2026-11-29 13:22|P001|Login successful
+2026-11-29 13:22|P001|Logout
+2026-11-29 14:38|2026-12-213|Login successful
+2026-11-29 14:40|2026-12-213|Logout
+2026-12-02 15:14|admin|Failed login attempt
+2026-12-02 15:14|admin|Failed login attempt
+2026-12-02 15:15|admin|Login successful
+2026-12-02 15:18|admin|Assigned fee 200 taka to student 2026-12-213
+2026-12-02 15:18|admin|Logout
+2026-12-02 15:19|atik_213|Failed login attempt
+2026-12-02 15:19|2026-12-213|Login successful
+2026-12-02 15:22|2026-12-213|Logout
+2026-12-02 15:22|T001|Login successful
+2026-12-02 15:23|T001|Entered result for student 2026-12-213
+2026-12-02 15:24|T001|Entered result for student 2026-12-213
+2026-12-02 15:28|T001|Took attendance for class 12 on 2026-12-02
+2026-12-02 15:39|admin|Failed login attempt
+2026-12-02 15:44|T001|Login successful
+2026-12-02 15:45|T001|Entered result for student 2026-12-215
+2026-12-02 15:46|T001|Logout
+2026-12-02 15:47|2026-12-213|Login successful
+2026-12-02 15:48|2026-12-213|Logout
+2026-12-02 15:48|admin|Login successful
+2026-12-02 15:53|admin|Logout
+2026-12-02 16:39|admin|Failed login attempt
+2026-12-02 16:40|admin|Failed login attempt
+2026-12-11 16:07|2026-12-213|Login successful
+2026-12-11 19:11|2026-12-213|Login successful
+2026-12-11 19:13|2026-12-213|Logout
+2026-12-11 19:13|admin|Failed login attempt
+2026-12-11 19:13|admin|Failed login attempt
+2026-12-11 19:13|admin|Failed login attempt
+2026-12-11 19:13|admin|Account locked due to 3 failed login attempts
+2026-12-11 19:14|admin|Login successful
+2026-12-13 14:13|2026-12-213|Login successful
+2026-12-13 14:17|2026-12-213|Generated study routine
+2026-12-13 14:31|2026-12-213|Used AI Tutor
+2026-12-13 14:32|2026-12-213|Used AI Tutor
+2026-12-14 01:52|admin|Login successful
+2026-12-14 08:55|T001|Failed login attempt
+2026-12-14 08:57|T001|Login successful
+2026-12-14 09:00|T001|Logout
+2026-12-14 09:01|admin|Failed login attempt
+2026-12-14 09:02|2026-12-215|Failed login attempt
+2026-12-14 09:03|2026-12-215|Password changed on first login
+2026-12-14 09:03|2026-12-215|Login successful
+2026-12-14 09:04|2026-12-215|Logout
+2026-12-14 09:04|2026-12-213|Login successful
+2026-12-14 09:05|2026-12-213|Used AI Tutor
+2026-12-14 09:06|2026-12-213|Used AI Tutor
+2026-12-14 09:08|2026-12-213|Logout
+2026-12-14 09:09|T001|Login successful
+2026-12-14 09:13|T001|Took attendance for class 12 on 2026-12-14
+2026-12-14 09:17|T001|Logout
+2026-12-14 09:17|admin|Failed login attempt
+2026-12-14 09:18|admin_1234|Failed login attempt
+2026-12-14 09:19|admin|Login successful
+2026-12-14 09:21|admin|Posted notice #2
+2026-12-14 09:27|T001|Failed login attempt
+2026-12-14 09:28|T001|Login successful
+2026-12-14 09:33|T001|Logout
+2026-12-14 09:34|admin|Failed login attempt
+2026-12-14 09:34|admin|Failed login attempt
+2026-12-14 09:34|admin|Login successful
+2026-12-14 09:57|T001|Login successful
+2026-12-14 09:58|T001|Took attendance for class 12 on 2026-12-14
+2026-12-14 10:12|admin|Login successful
+2026-12-14 10:13|admin|Logout
+2026-12-14 10:14|T001|Login successful

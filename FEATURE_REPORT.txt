@@ -1,0 +1,434 @@
+================================================================================
+SDMS - STUDENT DEVELOPMENT FEATURES (FR-16 TO FR-21) - FINAL REPORT
+================================================================================
+
+1. NEW AND CHANGED FILES
+--------------------------------------------------------------------------------
+New Source / Header Files:
+- devtools.h / devtools.cpp : Date/time validation and arithmetic, weekday names,
+  fixed lists (talent categories, levels, event types, event roles, weekdays),
+  bounded input helpers, safe file write (temp file + rename), trimmed line reader.
+- module4.cpp               : FR-16 (Term Calendar, Risk Engine, Performance
+  Tracking) and FR-17 (Student Mentoring).
+- module5.cpp               : FR-18 (Library Management).
+- module6.cpp               : FR-19 (Extra Activities), FR-20 (Talent Hunt), and
+  FR-21 (Function / Event Distribution).
+- devmenu.cpp               : "Student Development" role submenus for Admin,
+  Teacher, Student, and Parent.
+- seed_dev_data.cpp         : Standalone idempotent sample data seeder for
+  FR-16 to FR-21 using real IDs from students.txt and teachers.txt.
+- FEATURE_REPORT.txt        : This report.
+
+Changed Files:
+- config.h      : Added 11 new data file constants and 9 business rule constants.
+- functions.h   : Declared new public functions from module1, module3, module4,
+  module5, module6, and devmenu.
+- build.bat     : Updated g++ build command to compile all new .cpp files.
+- module1.cpp   :
+  * Added public helpers: teacherExists(), getTeacherName(), getTeacherPhone(),
+    getTeacherSubject(), getStudentClass().
+  * Updated runAdminMenu() (added option 13: Student Development).
+  * Updated runTeacherMenu() (added login risk summary and option 11).
+  * Updated runStudentMenu() (added login risk/mentor warning and option 9).
+  * Updated runParentMenu() (added child login risk/mentor warning and option 8).
+- module2.cpp   :
+  * Removed duplicated threshold constants and used config.h constants.
+  * Updated showEarlyWarning() to use the module4 risk engine (AT RISK first,
+    then Watch, with Term and Mentor columns).
+- module3.cpp   :
+  * Updated results.txt loader/saver for Mid/Final format (7 fields), while
+    still accepting legacy 6-field lines as Mid.
+  * Updated enterResult(), viewResult(), viewRankList(), generateReportCard()
+    (saves ReportCard_<id>_<exam>.txt), findWeakSubject(), getAverageMarks().
+  * Added getStudentExamResult(), getLatestExamName(), getStudentRankInExam().
+  * enterResult() now calls savePerformanceSnapshot() and displays current risk.
+
+
+2. EXACT BUILD AND RUN COMMANDS (WINDOWS) AND SAMPLE LOGINS
+--------------------------------------------------------------------------------
+Build SDMS:
+  g++ -std=c++17 main.cpp user.cpp utils.cpp devtools.cpp module1.cpp module2.cpp module3.cpp module4.cpp module5.cpp module6.cpp devmenu.cpp -o sdms
+
+Strict Warning-Check Build:
+  g++ -std=c++17 -Wall -Wextra main.cpp user.cpp utils.cpp devtools.cpp module1.cpp module2.cpp module3.cpp module4.cpp module5.cpp module6.cpp devmenu.cpp -o sdms
+
+Run SDMS:
+  sdms.exe   (or run build.bat)
+
+Build & Run Sample Data Seeder:
+  g++ -std=c++17 seed_dev_data.cpp devtools.cpp utils.cpp -o seed_dev
+  seed_dev.exe
+
+Legacy Seeder (still compiles as before):
+  g++ -std=c++17 seed_sample_data.cpp utils.cpp -o seed_sample_data
+
+Existing Accounts in Real Data Folder (passwords preserved):
+- Admin   : admin
+- Teacher : T001 (F Raihan Rabby)
+- Student : 2026-12-213 (Atik Faysal) - UNNOTI, Watch
+- Student : 2026-12-014 (Nadia Islam Tasmih) - OBONOTI, AT RISK
+- Student : 2026-12-215 (Kawser Ahmed) - SAME, OK
+- Parent  : P001 (Abdul Hakim, child: 2026-12-213)
+Note: Use your existing passwords for these accounts (or 1234 / admin123 if
+reset by Admin).
+
+
+3. DATA FILE FORMATS (SEPARATOR '|', NO HEADER, CRLF SAFE)
+--------------------------------------------------------------------------------
+- results.txt (changed):
+    studentId|exam|m1|m2|m3|m4|m5
+    (exam is Mid or Final; legacy 6-field lines load as Mid)
+- terms.txt:
+    year|term|startDate|endDate
+    (term is Mid or Final; dates YYYY-MM-DD)
+- performance.txt:
+    studentId|year|exam|avg|gpa|attendancePct|classes|status
+- mentors.txt:
+    studentId|teacherId|assignedDate
+- mentor_notes.txt:
+    studentId|teacherId|date|note
+- books.txt:
+    bookId|title|author|subject|totalCopies|availableCopies
+- issues.txt:
+    bookId|studentId|issueDate|dueDate|returnDate|fine
+    (returnDate is "-" while not returned)
+- activities.txt:
+    activityId|name|category|teacherId|day|capacity
+- activity_members.txt:
+    activityId|studentId|joinDate
+- talents.txt:
+    talentId|studentId|category|title|level|date|teacherId
+- events.txt:
+    eventId|name|date|startTime|endTime|venue|type
+- event_roles.txt:
+    eventId|personId|S or T|role
+
+
+4. ROLE ACCESS MATRIX (FR-16 TO FR-21)
+--------------------------------------------------------------------------------
+Feature / Module                | Admin | Teacher | Student | Parent
+--------------------------------|-------|---------|---------|--------
+FR-16 Set/View Term Calendar    | Yes   | No      | No      | No
+FR-16 Student Performance       | Yes   | Yes     | Own     | Child
+FR-16 Class Performance         | Yes   | Yes     | No      | No
+FR-16 Risk & Early Warning      | No*   | Yes     | Own     | Child
+  (*Admin sees risk indirectly via Mentoring Suggestions & Event Study Warning)
+FR-17 Mentoring Assign/Remove   | Yes   | No      | No      | No
+FR-17 Mentee Notes (Add/View)   | No    | Own     | View(5) | View(5)
+FR-18 Library Manage/Issue/Ret  | Yes   | No      | No      | No
+FR-18 Library Search            | Yes   | Yes     | Yes     | No
+FR-18 My Books / Child Books    | No    | No      | Own     | Child
+FR-19 Activities Create/Edit/Del| Yes   | No      | No      | No
+FR-19 Activities Join/Leave     | No    | No      | Own     | No
+FR-19 Activities View           | All   | InCharge| All/Own | Child
+FR-20 Talent Entry & Academic   | Yes   | Yes     | No      | No
+FR-20 Talent Profile            | Any   | Any     | Own     | Child
+FR-20 Talent Report             | Yes   | Yes     | No      | No
+FR-20 Talent Delete             | Yes   | No      | No      | No
+FR-21 Events Create/Del/Roles   | Yes   | No      | No      | No
+FR-21 Upcoming Duties/Functions | All   | Own     | Own     | Child+All
+
+
+5. BUSINESS RULES AND CONSTANTS (config.h)
+--------------------------------------------------------------------------------
+- MIN_ATTENDANCE = 75.0         : Minimum attendance % before attendance risk.
+- RISK_MARKS = 40.0             : Average marks threshold for academic risk.
+- MIN_CLASSES_FOR_RISK = 5      : Minimum classes in term before low attendance
+                                  or OK status applies.
+- TREND_THRESHOLD = 5.0         : Final - Mid avg >= +5 -> UNNOTI; <= -5 -> OBONOTI;
+                                  otherwise SAME.
+- LIBRARY_LOAN_DAYS = 14        : Loan duration from issue date to due date.
+- LIBRARY_MAX_BOOKS = 3         : Maximum active borrowed books per student.
+- LIBRARY_FINE_PER_DAY = 2      : Late return fine (2 taka per day overdue).
+- MAX_ACTIVITIES_PER_STUDENT = 2: Maximum extra activities a student can join.
+- TALENT_POINT_SCHOOL = 1       : Points for School-level achievement.
+- TALENT_POINT_DISTRICT = 2     : Points for District-level achievement.
+- TALENT_POINT_NATIONAL = 3     : Points for National-level achievement.
+- Pass Mark = 33 (module3.cpp)  : Minimum mark per subject to pass.
+
+
+6. SRS DESCRIPTIONS AND USE CASE RELATIONS (FR-16 TO FR-21)
+--------------------------------------------------------------------------------
+FR-16 (Academic Performance Tracking & Risk Engine):
+  Tracks student results across Mid and Final exams alongside term-scoped
+  attendance to classify academic risk (AT RISK, Watch, OK, NOT ENOUGH DATA)
+  and compute Mid-to-Final performance trends (UNNOTI, OBONOTI, SAME).
+  This helps teachers and parents spot declining students early and measure
+  academic progress across terms.
+  Use Case Relations:
+  - Enter Result <<include>> Save Performance Snapshot
+  - Enter Result <<include>> Evaluate Student Risk
+  - View Performance <<include>> Compute Live Class Rank
+
+FR-17 (Student Mentoring):
+  Matches at-risk or declining students with teacher mentors who can record
+  counseling notes, while students and parents view mentor contact details and
+  recent notes.
+  This ensures struggling students receive structured, traceable guidance from
+  an assigned faculty member.
+  Use Case Relations:
+  - Assign Mentor <<extend>> View Mentoring Suggestions (based on Risk/OBONOTI)
+  - Student/Parent Login Warning <<extend>> Show Assigned Mentor Info
+
+FR-18 (Library Management):
+  Manages the school book catalog, borrowing limits, 14-day loan tracking,
+  overdue blocks, and automatic late-fine calculation on return, with search
+  access for teachers and students.
+  This prevents book loss, enforces fair borrowing limits, and gives students
+  and parents clear visibility into due dates and fines.
+  Use Case Relations:
+  - Issue Book <<include>> Check Active Limit & Overdue Block
+  - Return Book <<extend>> Calculate Late Fine
+
+FR-19 (Extra-Curricular Activities):
+  Allows administrators to create and manage clubs with seat capacities and
+  teacher supervisors, while students browse and join up to two activities.
+  This encourages balanced co-curricular participation while warning at-risk
+  students to prioritize studies.
+  Use Case Relations:
+  - Join Activity <<extend>> Show Academic Risk Warning
+
+FR-20 (Talent Hunt & Strength Profiling):
+  Enables teachers and administrators to record categorized student achievements
+  with point scoring, generate category rankings, and confirm academic strength
+  suggestions in Science or Debate.
+  This systematically recognizes student talents beyond exam scores and connects
+  achievements to relevant school clubs.
+  Use Case Relations:
+  - Enter Talent Achievement <<extend>> Suggest Matching Category Activity
+  - View Talent Profile <<extend>> Confirm Academic Strength Suggestion
+
+FR-21 (Function / Event Distribution):
+  Coordinates school events (Sports, Cultural, Academic) by assigning student
+  and teacher roles with automatic time-clash detection, performer suggestions
+  from talent profiles, and study warnings.
+  This eliminates scheduling conflicts and matches skilled students to event
+  performances fairly.
+  Use Case Relations:
+  - Assign Event Role <<include>> Check Schedule Clash
+  - Assign Performer Role <<extend>> Suggest Top Talented Students
+  - Assign Student Role <<extend>> Show Study Risk Warning
+
+
+7. TEST RESULTS
+--------------------------------------------------------------------------------
+All tests were executed on an isolated temporary copy of the project folder
+with -std=c++17 -Wall -Wextra (0 errors, 0 warnings):
+- Phase 1: Verified terms.txt calendar validation, missing-calendar fallback,
+  legacy 6-field results loading as Mid, 7-field Mid/Final entry & overwrite,
+  all 4 risk statuses (AT RISK, Watch, OK, NOT ENOUGH DATA), Early Warning
+  sorting, performance snapshots, UNNOTI/OBONOTI/SAME trends, and live rank.
+- Phase 2: Verified mentoring suggestions, assign/change/remove mentor,
+  mentee-only note authorization, pipe rejection, and student/parent views.
+- Phase 3: Verified activity creation, capacity=1 full check, max-2 limit,
+  risk warning confirmation, talent entry, category suggestion, academic
+  strength confirmation, and category talent report.
+- Phase 4: Verified event creation, overlapping time clash rejection,
+  non-overlapping event acceptance, study warning, and person function views.
+- Phase 5: Verified book add, 3-book limit, duplicate issue block, no-copy block,
+  delete block on active issue, return with 2 taka/day late fine, and search.
+- Regression & Persistence: Verified ReportCard_<id>_<exam>.txt generation,
+  viewRankList, viewNotice, viewFeeStatus, and reload persistence.
+
+Issue Found & Fixed During Testing:
+- In m6CreateEvent() and setTermCalendar(), EOF during scripted/closed stdin
+  could loop inside date/time comparison loops; added std::cin.eof() guards
+  to exit cleanly.
+
+
+8. ASSUMPTIONS AND KNOWN LIMITATIONS
+--------------------------------------------------------------------------------
+- Single academic year: terms.txt stores Mid and Final for one active academic
+  year at a time.
+- Library fines: Fines are calculated on return and assumed collected at the
+  library counter (no separate unpaid fine ledger).
+- Report card filename: Updated to ReportCard_<studentId>_<exam>.txt to
+  distinguish Mid and Final report cards.
+- Running sdms.exe lock: An existing sdms.exe process (PID 11932) was open in
+  the environment; if build.bat reports permission denied on sdms.exe, close
+  the open sdms.exe console window first and re-run build.bat.
+- Out of scope: FR-22 (AI Tutor) and FR-23 (AI Routine) were not implemented.
+
+
+9. 10-MINUTE DEMO SCRIPT
+--------------------------------------------------------------------------------
+1. Login as Admin (admin) -> Option 13 (Student Development):
+   - Option 1 -> 2 (View Term Calendar): show Mid & Final terms.
+   - Option 3 (Class Performance Overview) -> Class 12: show OBONOTI first
+     (2026-12-014), SAME (2026-12-215), UNNOTI (2026-12-213).
+   - Option 4 (Mentoring) -> 4 (View All) and 1 (Suggestions).
+   - Option 5 (Library) -> 6 (Overdue List) and 7 (List All Books).
+   - Option 6 (Extra Activities) -> 2 (List All Activities).
+   - Option 7 (Talent Hunt) -> 3 (Talent Report) -> 1 (Sports).
+   - Option 8 (Function Distribution) -> 2 (List Upcoming Events & Participants).
+2. Logout -> Login as Teacher (T001):
+   - Observe login risk summary ("AT RISK: 1 | Watch: 1").
+   - Option 3 (View Early Warning): show AT RISK & Watch table with Mentor.
+   - Option 11 (Student Development) -> 3 (My Mentees) -> add/view note.
+   - Option 11 -> 5 (My Activities) & 7 (My Function Duties).
+3. Logout -> Login as Student (2026-12-213):
+   - Observe Watch login warning with Mentor contact info.
+   - Option 9 (Student Development) -> 1 (My Performance), 2 (My Mentor),
+     3 (Library -> 2 My Books), 4 (Activities -> 4 My Activities),
+     5 (My Talent Profile with Academic Strength Suggestion), 6 (My Functions).
+4. Logout -> Login as Parent (P001):
+   - Observe Child Academic Warning, then Option 8 (Student Development) to
+     view child's performance, mentor, books, activities, talents, functions.
+================================================================================
+
+
+================================================================================
+FEATURE REPORT: FR-22 (AI TUTOR) & FR-23 (STUDY ROUTINE GENERATOR)
+================================================================================
+
+1. NEW AND CHANGED FILES
+------------------------
+New Files:
+  - routine.cpp   : FR-23 Study Routine Generator (pure C++17 algorithm, no AI).
+  - tutor.cpp     : FR-22 AI Tutor (local Qwen2.5 0.5B via llama-cli.exe on Windows,
+                    with automatic rule-based fallback).
+
+Changed Files:
+  - config.h      : Added AI_TUTOR_* and ROUTINE_* constants.
+  - functions.h   : Added declarations for getStudentActivityDays,
+                    getStudentUpcomingEventDays, studentRoutineMenu,
+                    viewSavedRoutine, and runAiTutorMenu.
+  - module6.cpp   : Added getStudentActivityDays and getStudentUpcomingEventDays.
+  - devmenu.cpp   : Appended FR-22 and FR-23 options to Student Development
+                    submenus for Student, Parent, Teacher, and Admin.
+  - build.bat     : Updated g++ command with -std=c++17 -Wall -Wextra and
+                    added routine.cpp and tutor.cpp.
+
+
+2. BUILD, RUN COMMANDS, AND DEMO LOGINS
+---------------------------------------
+Build command (Windows MinGW):
+  g++ -std=c++17 -Wall -Wextra main.cpp user.cpp utils.cpp devtools.cpp module1.cpp module2.cpp module3.cpp module4.cpp module5.cpp module6.cpp devmenu.cpp routine.cpp tutor.cpp -o sdms.exe 2> build_error.txt
+
+Run command:
+  sdms.exe   (or run build.bat)
+
+Existing Demo Accounts (from project data files):
+  - Admin   : admin
+  - Teacher : T001
+  - Student : 2026-12-213, 2026-12-014, 2026-12-215
+  - Parent  : P001 (linked to 2026-12-213)
+
+
+3. DATA FORMATS AND CONFIG CONSTANTS
+------------------------------------
+Persistence File (routine.txt):
+  One line per study session, pipe-separated (8 fields):
+  studentId|generatedDate|day|startTime|endTime|subject|minutes|note
+
+  Example:
+  2026-12-213|2026-12-13|Monday|17:00|17:30|Physics|30|Risk (+1 block)
+
+Config Constants (config.h):
+  - AI_TUTOR_DIR             = "ai_tutor"
+  - AI_TUTOR_MODEL           = "ai_tutor\\models\\qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  - AI_TUTOR_CLI             = "ai_tutor\\llama.cpp\\build\\bin\\Release\\llama-cli.exe"
+  - AI_TUTOR_TIMEOUT_SECONDS = 90
+  - AI_TUTOR_MAX_QUESTION    = 300
+  - AI_TUTOR_MAX_TOKENS      = 512
+  - AI_TUTOR_CONTEXT_SIZE    = 2048
+  - ROUTINE_FILE             = "routine.txt"
+  - ROUTINE_BLOCK_MINUTES    = 30
+  - ROUTINE_BREAK_MINUTES    = 10
+  - ROUTINE_MAX_HOURS_PER_DAY= 6
+
+
+4. ACCESS TABLE (FR-22 & FR-23)
+-------------------------------
+Role     | FR-22 (AI Tutor)                  | FR-23 (Study Routine)
+---------+-----------------------------------+-----------------------------------------
+Student  | Full access (Ask / Weakest Help)  | Generate, Regenerate, View own routine
+Parent   | No access                         | View child's saved routine (read-only)
+Teacher  | No access                         | View student routine by ID (read-only)
+Admin    | No access                         | View student routine by ID (read-only)
+
+
+5. SRS DESCRIPTIONS & USE CASE RELATIONS
+----------------------------------------
+FR-22 (AI Tutor):
+  The AI Tutor allows a logged-in student to ask study questions or request
+  targeted help for their weakest subject using a local Qwen2.5 0.5B model
+  executed via llama.cpp. It injects the student's own academic context
+  (marks, attendance, risk status, mentor) while sanitizing inputs and
+  never storing questions or answers.
+  Usefulness: It gives students immediate, personalized academic explanations
+  and practice questions offline without exposing private data to external servers.
+
+FR-23 (Study Routine Generator):
+  The Study Routine Generator creates a deterministic weekly study schedule
+  that allocates more 30-minute blocks to weaker subjects using largest-remainder
+  weighting, while automatically adjusting for joined activities, upcoming
+  function duties, risk status, and midnight limits. Students can regenerate
+  their saved routine, while parents, teachers, and admins can view it.
+  Usefulness: It turns raw exam marks, attendance risk, and extracurricular
+  commitments into an actionable, balanced weekly study plan.
+
+Use Case Diagram Relations:
+  - AI Tutor <<include>> Collect Student Context
+  - AI Tutor <<include>> Sanitize Student Input
+  - AI Tutor <<extend>> Fallback Help (when model/CLI is missing, non-Windows,
+    error, timeout, or empty response)
+  - Generate Study Routine <<include>> Load Exam Marks, Risk, Activities & Events
+  - Regenerate Study Routine <<extend>> Confirm Replace Existing Routine
+
+
+6. TEST RESULTS (EXECUTED ON TEMPORARY COPY)
+--------------------------------------------
+Build:
+  - Compiled full project with g++ -std=c++17 -Wall -Wextra: 0 errors, 0 warnings.
+
+FR-23 (Study Routine Generator):
+  - Verified weighted allocation (weakest subject Physics=25 received 480 min vs
+    Mathematics=90 received 90 min; every subject >= 1 block).
+  - Verified equal weights when student has no exam results (S902).
+  - Verified 5-day, 6-day, and 7-day schedules, 1 hour and 6 hours per day.
+  - Verified activity-day reduction (-2 blocks, min 1), function-day light day
+    (1 block of weakest subject), and Watch/AT RISK extra block (+1 block).
+  - Verified invalid hours/time rejection and midnight cap (22:00 start capped
+    at 3 blocks ending at 23:50 so sessions never pass 24:00).
+  - Verified regeneration confirmation (cancel keeps old, confirm replaces).
+  - Verified routine.txt format (8 fields), Parent/Teacher/Admin read-only views,
+    and log.txt entry ("Generated study routine").
+
+FR-22 (AI Tutor):
+  - Verified 4 live Qwen2.5 0.5B model runs (sanitized injection prompt with
+    <|im_end|> and |, Newton's first law, Bengali question, weakest-subject
+    help): total measured time = 23.44 s (~5.86 s average per question).
+  - Verified empty question and >300-character question rejection.
+  - Verified fallback to findWeakSubject when model file is missing, when
+    llama-cli.exe is missing, and on a 1-second timeout.
+  - Verified temp prompt/response files are deleted (0 leftover files).
+  - Verified log.txt records "Used AI Tutor" without storing any question text.
+
+
+7. LIMITATIONS & CREDITS
+------------------------
+  - The Qwen2.5 0.5B Instruct model is small and can make factual or
+    mathematical mistakes, and is weaker in Bengali than in English.
+  - AI Tutor execution is Windows-only; on Linux/non-Windows platforms it
+    cleanly prints that Windows is required and uses the rule-based fallback.
+  - Requires the ai_tutor folder containing the GGUF model and llama-cli.exe.
+  - Questions and AI answers are intentionally not saved for privacy.
+  - External Open-Source Credits: llama.cpp (MIT License) and Qwen2.5
+    (Alibaba Cloud / Qwen Team).
+
+
+8. 3-MINUTE DEMO SCRIPT
+-----------------------
+  [0:00 - 0:30] Login as Student -> Student Development -> My Study Routine.
+  [0:30 - 1:15] Choose Generate Routine (6 days, 3 hours, 17:00). Point out:
+                weakest subject gets most time, activity day reduced, function
+                day light, risk status adds an extra block, and routine.txt saved.
+  [1:15 - 1:45] Logout -> Login as Parent (or Teacher/Admin) -> Student Development
+                -> View Child's / Student Study Routine (read-only).
+  [1:45 - 2:30] Login as Student -> Student Development -> AI Tutor ->
+                1) Ask a short Physics question (show live Qwen answer + disclaimer).
+                2) Choose "Get help for my weakest subject" (auto-generated prompt).
+  [2:30 - 3:00] Mention privacy (no questions logged), input sanitization, and
+                automatic rule-based fallback if the model is unavailable or slow.
+================================================================================

@@ -1,0 +1,8 @@
+B001|Higher Mathematics|H. K. Das|Mathematics|5|4
+B002|Physics Principles|Halliday Resnick|Physics|4|3
+B003|Organic Chemistry|Morrison Boyd|Chemistry|4|4
+B004|English Grammar|Raymond Murphy|English|6|6
+B005|Programming in C++|Bjarne Stroustrup|ICT|5|5
+B006|World History|E. H. Gombrich|History|3|3
+B007|Debate Handbook|S. Rahman|Debate|3|3
+B008|Science Encyclopedia|DK Publishing|Science|4|4
