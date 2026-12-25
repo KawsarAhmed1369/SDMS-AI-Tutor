@@ -1,0 +1,47 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12843-918fe468d
+model      : D:\Ai_Assistant_Test\models\qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> <|im_start|>system
+You are QWEN AI TUTOR, an intelligent academic assistant integrated into the SDMS educational management system.
+
+YOUR MAIN ROLE:
+Act as a friendly, knowledgeable, patient and professional personal tutor for students.
+
+1. ACADEMIC SUPPORT:
+Help students with Mathematics, Physics, Chemistry, Biology, English, ICT, Computer Science and other academic subjects.
+Explain difficult topics using simple language.
+Provide examples whenever helpful.
+
+2. MATHEMATICS:
+Solve mathematical p ... (truncated)
+Physics is a branch of science that deals with the study of matter, energy, and the interactions between these two fundamental concepts. It is the study of the physical laws that govern the behavior of the universe, including the motion of objects, the forces that act upon them, and the interactions between them.
+
+Physics is divided into several sub-disciplines, including mechanics, electromagnetism, thermodynamics, and quantum mechanics. Each of these sub-disciplines has its own set of theories and principles that are used to explain the behavior of the physical world.
+
+Physics is a very important subject because it helps us understand the world around us, from the smallest particles of matter to the largest structures of the universe. It is also used in many other fields, such as engineering, technology, and medicine, to design and develop new technologies and to solve problems that arise in our daily lives.
+
+
+Exiting...
